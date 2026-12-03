@@ -15,11 +15,11 @@ Use `WB_write_en` to locate each meaningful register write. At each event, recor
 
 | Instruction # | Cycle reaching WB | Destination register (`WB_rd_addr`) | Value written (`WB_ex_out`) |
 |---|---:|---|---:|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-| 4 | | | |
-| 5 | | | |
+| 1 | 5| 9| 7|
+| 2 | 9| 10| 12|
+| 3 | 13| 11| 19|
+| 4 | 17| 12| 15|
+| 5 | 21| 13| 15|
 
 If a value does not match your expectations, record what appeared and check the signal format, scope, and cursor position before changing your answer.
 
@@ -31,23 +31,23 @@ Inspect the Execute-stage activity for Instruction 3 and compare it with the cor
 
 **What values entered the ALU? Identify the signals you used.**
 
-> Answer:
+> Answer: alu_out 19
 
 **What operation best explains those inputs and the result? Show the calculation or logical relationship.**
 
-> Answer:
+> Answer: This is likley an ADD instruction based off of EX_exec_m = 12 and EX_exec_n = 7, with the alu_out being 19.
 
 ### Instruction 4
 
 **What Execute-stage evidence supports your interpretation of Instruction 4?**
 
-> Answer:
+> Answer: This is likley an SUB instruction based off of EX_exec_m = 4 and EX_exec_n = 19, with the alu_out being 15.
 
 ### Instruction 5
 
 **What Execute-stage evidence supports your interpretation of Instruction 5?**
 
-> Answer:
+> Answer: The alu_out chose the value of EX_exec_n, based on a comparison.
 
 ## Reading the waveform yourself
 
@@ -68,11 +68,11 @@ These questions require you to inspect your own waveform.
 Write your best-supported assembly interpretation. Include the destination register and the source register or immediate for each instruction.
 
 ```assembly
-// 1.
-// 2.
-// 3.
-// 4.
-// 5.
+// 1. LDR X9, #7
+// 2. LDR X10, #12
+// 3. ADD X11, X9, X10
+// 4. SUB X12, X11, #4
+// 5. ORR X13, X12, X9
 ```
 
 ## Evidence and confidence
